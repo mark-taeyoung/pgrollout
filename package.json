@@ -13,7 +13,7 @@
     }
   },
   "bin": {
-    "pg-rollout-check": "./dist/cli/bin.js"
+    "pg-rollout-check": "dist/cli/bin.js"
   },
   "files": [
     "dist",
