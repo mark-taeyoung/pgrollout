@@ -5,7 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - Unreleased
+## [Unreleased]
+
+## [0.1.0] - 2026-12-04
 
 ### Added
 - Declarative `rollout-check.json` (`schemaVersion: "1"`) with strict Zod v4 validation, JSON Schema (`schemas/rollout-check.schema.json`), and default path-traversal containment.
@@ -19,3 +21,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Versioned machine-readable JSON report (`reportSchemaVersion: "1"`) and aligned terminal report explicitly listing unverified areas.
 - Standalone runnable examples (`examples/raw-sql`, `examples/prisma`, `examples/drizzle`, `examples/github-actions`).
 - Architecture decision records (`docs/adr/`), competitive research (`docs/research/competitive-analysis.md`), security model (`docs/security-model.md`), troubleshooting guide, and release checklist.
+
+[Unreleased]: https://github.com/mark-taeyoung/pgrollout/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/mark-taeyoung/pgrollout/releases/tag/v0.1.0
