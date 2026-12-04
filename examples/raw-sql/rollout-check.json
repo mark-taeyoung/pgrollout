@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/rollout-check.schema.json",
+  "schemaVersion": "1",
+  "postgres": {
+    "version": "17-alpine"
+  },
+  "baseline": {
+    "cwd": "./baseline",
+    "migrate": {
+      "command": "node",
+      "args": ["migrate.mjs"]
+    },
+    "test": {
+      "command": "node",
+      "args": ["test.mjs"]
+    }
+  },
+  "candidate": {
+    "cwd": "./candidate-compatible",
+    "migrate": {
+      "command": "node",
+      "args": ["migrate.mjs"]
+    },
+    "test": {
+      "command": "node",
+      "args": ["test.mjs"]
+    }
+  },
+  "fixtures": ["./fixtures/seed.sql"],
+  "assertions": [
+    {
+      "name": "seeded-users-preserved",
+      "description": "Verify seeded user count remains >= 2 after migration.",
+      "sql": "SELECT COUNT(*) >= 2 FROM users;",
+      "expect": true,
+      "when": "both"
+    },
+    {
+      "name": "orders-total-preserved",
+      "description": "Verify order cents total matches seeded baseline.",
+      "sql": "SELECT COALESCE(SUM(total_cents), 0) = 7400 FROM orders;",
+      "expect": true,
+      "when": "both"
+    }
+  ]
+}

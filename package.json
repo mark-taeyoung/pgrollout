@@ -1,0 +1,75 @@
+{
+  "name": "pg-rollout-check",
+  "version": "0.1.0",
+  "description": "Test your PostgreSQL migrations for rolling-deployment compatibility and data integrity before they break running applications.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "pg-rollout-check": "./dist/cli/bin.js"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "packageManager": "pnpm@12.21.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "postgresql",
+    "postgres",
+    "migrations",
+    "rolling-deployment",
+    "backward-compatibility",
+    "expand-and-contract",
+    "database-testing",
+    "testcontainers",
+    "ci"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mark-taeyoung/pgrollout.git"
+  },
+  "homepage": "https://github.com/mark-taeyoung/pgrollout#readme",
+  "bugs": {
+    "url": "https://github.com/mark-taeyoung/pgrollout/issues"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli/bin.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@testcontainers/postgresql": "^12.2.2",
+    "commander": "^15.1.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.9.4",
+    "@types/pg": "^8.23.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "pg-rollout-check-example-prisma",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "prisma generate --config baseline/prisma.config.mjs && prisma generate --config candidate-compatible/prisma.config.mjs && prisma generate --config candidate-breaking/prisma.config.mjs"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "pg": "^8.23.1",
+    "prisma": "7.10.1"
+  }
+}

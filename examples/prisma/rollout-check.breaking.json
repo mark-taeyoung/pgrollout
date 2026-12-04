@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schemas/rollout-check.schema.json",
+  "schemaVersion": "1",
+  "postgres": {
+    "version": "17-alpine"
+  },
+  "baseline": {
+    "cwd": "./baseline",
+    "migrate": {
+      "command": "../node_modules/.bin/prisma",
+      "args": ["migrate", "deploy"]
+    },
+    "test": {
+      "command": "node",
+      "args": ["test.mjs"]
+    }
+  },
+  "candidate": {
+    "cwd": "./candidate-breaking",
+    "migrate": {
+      "command": "../node_modules/.bin/prisma",
+      "args": ["migrate", "deploy"]
+    },
+    "test": {
+      "command": "node",
+      "args": ["test.mjs"]
+    }
+  },
+  "fixtures": ["./fixtures/seed.sql"],
+  "assertions": [
+    {
+      "name": "users-preserved",
+      "sql": "SELECT COUNT(*) >= 2 FROM users;",
+      "expect": true,
+      "when": "both"
+    }
+  ]
+}

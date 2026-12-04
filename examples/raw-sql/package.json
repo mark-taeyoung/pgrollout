@@ -1,0 +1,8 @@
+{
+  "name": "pg-rollout-check-example-raw-sql",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

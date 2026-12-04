@@ -1,0 +1,35 @@
+name: Bug Report
+description: Report a bug, unexpected compatibility verdict, or crash in pg-rollout-check.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please remove any real secrets or private URLs before submitting.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the expected behavior and what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include a minimal sanitized rollout-check.json, SQL snippet, or steps to reproduce.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Environment versions
+      placeholder: "pg-rollout-check 0.1.0, Node 22.x, Docker 29.x, postgres:17-alpine, OS"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant CLI output or JSON report
+      render: text

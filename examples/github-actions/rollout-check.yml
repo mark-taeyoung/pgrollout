@@ -1,0 +1,60 @@
+# Example GitHub Actions workflow for pg-rollout-check.
+# Security note: use `pull_request` (never `pull_request_target`) when running checks
+# on pull requests so untrusted fork code cannot execute with repository secrets or write tokens.
+
+name: Rollout Migration Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  rollout-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout candidate revision
+        uses: actions/checkout@v4
+        with:
+          path: candidate
+
+      - name: Checkout baseline (target branch)
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.base_ref }}
+          path: baseline
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install baseline dependencies
+        if: github.event_name == 'pull_request'
+        working-directory: baseline
+        run: npm ci
+
+      - name: Install candidate dependencies
+        working-directory: candidate
+        run: npm ci
+
+      - name: Run pg-rollout-check
+        if: github.event_name == 'pull_request'
+        run: |
+          npx --yes pg-rollout-check run \
+            --config candidate/rollout-check.json \
+            --allow-external-paths \
+            --format json > rollout-report.json
+        continue-on-error: false
+
+      - name: Upload rollout check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rollout-check-report
+          path: rollout-report.json
+          if-no-files-found: ignore

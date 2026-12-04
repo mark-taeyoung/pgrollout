@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id          Int     @id @default(autoincrement())
+  email       String  @unique
+  fullName    String  @map("full_name")
+  displayName String? @map("display_name")
+
+  @@map("users")
+}

@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/mark-taeyoung/pgrollout/main/schemas/rollout-check.schema.json",
+  "title": "PG Rollout Check Configuration",
+  "description": "Configuration schema v1 for pg-rollout-check.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "baseline", "candidate"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "const": "1"
+    },
+    "postgres": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "image": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:/@-]{0,254}$",
+          "description": "Full Docker image reference (mutually exclusive with version)."
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+(?:\\.\\d+)?(?:-[a-zA-Z0-9._-]+)?$",
+          "description": "PostgreSQL image tag suffix, e.g. '17-alpine' or '16' (mutually exclusive with image)."
+        }
+      }
+    },
+    "baseline": {
+      "$ref": "#/$defs/PhaseSpec"
+    },
+    "candidate": {
+      "$ref": "#/$defs/PhaseSpec"
+    },
+    "fixtures": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "default": []
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AssertionSpec"
+      },
+      "default": []
+    },
+    "timeouts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "containerStartMs": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 600000,
+          "default": 60000
+        },
+        "migrateMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 600000,
+          "default": 30000
+        },
+        "testMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 600000,
+          "default": 60000
+        },
+        "assertionMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 600000,
+          "default": 10000
+        }
+      }
+    },
+    "env": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "databaseUrlVar": {
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+          "default": "DATABASE_URL"
+        },
+        "passThrough": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "default": []
+        }
+      }
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": ["text", "json"],
+          "default": "text"
+        },
+        "includeSubprocessOutput": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "CommandSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command"],
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "cwd": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 600000
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "PhaseSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["migrate"],
+      "properties": {
+        "cwd": {
+          "type": "string",
+          "minLength": 1
+        },
+        "migrate": {
+          "$ref": "#/$defs/CommandSpec"
+        },
+        "test": {
+          "$ref": "#/$defs/CommandSpec"
+        }
+      }
+    },
+    "AssertionSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9._-]{1,128}$"
+        },
+        "description": {
+          "type": "string"
+        },
+        "sql": {
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expect": {
+          "type": "boolean",
+          "default": true
+        },
+        "when": {
+          "type": "string",
+          "enum": ["after-candidate", "both"],
+          "default": "after-candidate"
+        }
+      }
+    }
+  }
+}
